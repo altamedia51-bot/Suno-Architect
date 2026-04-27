@@ -471,8 +471,10 @@ const App: React.FC = () => {
         }));
         // Auto-switch to original view to show what was found
         if (detectedConfig.originalLyrics) setLyricView('original');
-      } catch (err) {
-        setState(prev => ({ ...prev, isAnalyzing: false }));
+      } catch (err: any) {
+        let msg = "Failed to analyze audio.";
+        if (err.message) msg += " " + err.message;
+        setState(prev => ({ ...prev, isAnalyzing: false, error: msg }));
       }
     };
     reader.readAsDataURL(file);

@@ -5,8 +5,13 @@ import { SongOptions, GeneratedContent } from "../types";
 let aiClient: GoogleGenAI | null = null;
 const getAI = () => {
   if (!aiClient) {
-    const apiKey = process.env.API_KEY || process.env.GEMINI_API_KEY;
-    aiClient = new GoogleGenAI({ apiKey: apiKey || 'dummy-key-to-prevent-crash-if-missing' });
+    const apiKey = typeof process !== 'undefined' && process.env ? (process.env.API_KEY || process.env.GEMINI_API_KEY) : '';
+    const viteKey = import.meta.env.VITE_GEMINI_API_KEY || '';
+    const finalKey = apiKey || viteKey;
+    if (!finalKey) {
+       console.error("Gemini API Key is missing. Please set VITE_GEMINI_API_KEY in Vercel environment variables and redeploy.");
+    }
+    aiClient = new GoogleGenAI({ apiKey: finalKey || 'dummy-key-to-prevent-crash-if-missing' });
   }
   return aiClient;
 };
