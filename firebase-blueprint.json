@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Prompt": {
+      "title": "Prompt",
+      "description": "A saved prompt configuration and result for a song generation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "User ID of the prompt owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the song or prompt."
+        },
+        "lyrics": {
+          "type": "string",
+          "description": "Generated or provided lyrics."
+        },
+        "styleTags": {
+          "type": "string",
+          "description": "Generated or compiled style tags."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "The full prompt."
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "description": "Timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "timestamp",
+          "description": "Timestamp of last update."
+        }
+      },
+      "required": ["userId", "title", "lyrics", "styleTags", "prompt", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/prompts/{promptId}": {
+      "schema": { "$ref": "#/entities/Prompt" },
+      "description": "Collection of saved prompts created by users."
+    }
+  }
+}
