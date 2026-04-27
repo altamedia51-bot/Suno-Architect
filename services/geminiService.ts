@@ -2,7 +2,14 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { SongOptions, GeneratedContent } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+let aiClient: GoogleGenAI | null = null;
+const getAI = () => {
+  if (!aiClient) {
+    const apiKey = process.env.API_KEY || process.env.GEMINI_API_KEY;
+    aiClient = new GoogleGenAI({ apiKey: apiKey || 'dummy-key-to-prevent-crash-if-missing' });
+  }
+  return aiClient;
+};
 
 export const analyzeAudioConfig = async (audioBase64: string): Promise<Partial<SongOptions> & { originalLyrics?: string }> => {
   const model = "gemini-3-flash-preview";
@@ -20,7 +27,7 @@ export const analyzeAudioConfig = async (audioBase64: string): Promise<Partial<S
      - If no lyrics are found, return "[No lyrics detected]".
   `;
 
-  const response = await ai.models.generateContent({
+  const response = await getAI().models.generateContent({
     model,
     contents: {
       parts: [
@@ -142,7 +149,7 @@ ${audioBase64
     });
   }
 
-  const response = await ai.models.generateContent({
+  const response = await getAI().models.generateContent({
     model,
     contents: { parts: contents },
     config: {
